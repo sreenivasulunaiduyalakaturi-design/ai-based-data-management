@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h3>Upload a CSV file</h3>
+<p>The system will profile, clean, detect outliers and group your data using machine learning.</p>
+<form method="post" action="/process" enctype="multipart/form-data">
+  <p><input type="file" name="file" accept=".csv" required></p>
+  <p>Number of clusters: <input type="number" name="k" value="3" min="2" max="10"></p>
+  <button class="btn">Process Data</button>
+</form>
+{% endblock %}

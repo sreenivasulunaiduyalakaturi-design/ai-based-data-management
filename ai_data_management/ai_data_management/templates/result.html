@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<h3>Results</h3>
+<div class="grid">
+ <div class="card"><b>Before</b><br>Rows: {{r.before.rows}}<br>Duplicates: {{r.before.duplicate_rows}}<br>Missing values: {{r.before.total_missing}}</div>
+ <div class="card"><b>After</b><br>Rows: {{r.after.rows}}<br>Duplicates: {{r.after.duplicate_rows}}<br>Missing values: {{r.after.total_missing}}</div>
+</div>
+<h4>Cleaning log</h4><ul>{% for l in r.log %}<li>{{l}}</li>{% endfor %}</ul>
+<p><b>Outliers detected (Isolation Forest):</b> {{r.outliers}}</p>
+<p><b>Cluster sizes (K-Means):</b> {{r.cluster_sizes}}</p>
+<h4>Preview (first 15 rows)</h4>
+<div style="overflow-x:auto">{{preview|safe}}</div><br>
+<a class="btn" href="/download/{{filename}}">⬇ Download cleaned CSV</a>
+<a class="btn" href="/" style="background:#777">Process another</a>
+{% endblock %}
